@@ -223,16 +223,15 @@ $table-bg: darken(#f7f7f9, 3.8%);
 }
 
 
-body:not(.dark-mode) {
+// Layout of collapsed grids, the same in light and dark mode (dark mode used to float each row
+// as a separate card, so every grid moved when toggling the theme). Colours are set per mode.
+body {
   .table-collapse {
-    box-shadow: $shadow;
-    background: $table-bg;
     margin-top: 1rem;
 
     .custom-data-table {
       border-spacing: 0;
       margin-top: 0!important;
-      background-color: $table-bg;
     }
 
     table.custom-data-table thead th {
@@ -249,15 +248,6 @@ body:not(.dark-mode) {
       border-top: 0
     }
 
-    table.custom-data-table tbody tr {
-      box-shadow: none;
-    }
-
-    .quick-create td {
-      background: #f7f7f9 !important;
-      border-radius: 0;
-    }
-
     .table-wrap {
       table.custom-data-table thead th {
         height: 19px;
@@ -266,25 +256,34 @@ body:not(.dark-mode) {
   }
 }
 
+body:not(.dark-mode) {
+  .table-collapse {
+    box-shadow: $shadow;
+    background: $table-bg;
+
+    .custom-data-table {
+      background-color: $table-bg;
+    }
+
+    table.custom-data-table tbody tr {
+      box-shadow: none;
+    }
+
+    .quick-create td {
+      background: #f7f7f9 !important;
+      border-radius: 0;
+    }
+  }
+}
+
 body.dark-mode {
   .table-collapse {
-    table {
-      border-spacing: 0 0.24rem;
+    .custom-data-table tbody tr:not([class*="table-"]) td {
+      border-top: 1px solid $body-dark-bg;
     }
 
-    table.custom-data-table.data-table tbody td {
-      height: 56px;
-    }
-
-    .table.custom-data-table {
-      padding: 3px 10px 10px;
-    }
-
-    .table-fixed-left .table.custom-data-table {
-      padding: 3px 0 0 10px;
-    }
-    .table-fixed-right .table.custom-data-table {
-      padding: 3px 10px 0 0;
+    .custom-data-table tbody tr:first-child:not([class*="table-"]) td {
+      border-top: 0;
     }
   }
 

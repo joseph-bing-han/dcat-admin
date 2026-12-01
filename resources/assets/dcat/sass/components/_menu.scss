@@ -84,18 +84,40 @@ body.sidebar-collapse {
   color: $font-color;
 }
 
+// The dark sidebar keeps the light sidebar's sizes (logo bar height, icons, selected item), so the
+// menu does not move when dark mode swaps sidebar-light-* for sidebar-dark-*; only colours change.
 [class*=sidebar-dark-] {
   .navbar-header {
-    padding: 0 1rem 0;
-    height: 61px;
     //background: $body-darker-color;
     background: #262d37
     //background: #313a46;
   }
 
-  .navbar-header .navbar-brand {
-    margin: 8px 0;
+  .nav-sidebar > .nav-item > .nav-link i {
+    margin-right: .75rem;
+    font-size: 1.2rem;
   }
+  .nav-sidebar > .nav-item > .nav-link p i {
+    margin-right: 0;
+    margin-top: 1px;
+  }
+  .nav-treeview > .nav-item > .nav-link i {
+    margin-right: .75rem;
+    margin-left: 3px;
+  }
+  .nav-treeview > .nav-item > .nav-link p i {
+    margin-right: 0;
+  }
+  .nav-treeview.nav .nav-item .nav-link {
+    font-size: 1.04rem !important;
+    margin-bottom: .2rem;
+  }
+  .nav-sidebar .nav-link > p > .right {
+    right: 1rem;
+  }
+}
+.sidebar-collapse [class*=sidebar-dark-] .nav-sidebar > .nav-item > .nav-link i {
+  font-size: 1.3rem;
 }
 
 [class*=sidebar-light-] .nav-treeview>.nav-item>.nav-link.active, [class*=sidebar-light-] .nav-treeview>.nav-item>.nav-link.active:hover {

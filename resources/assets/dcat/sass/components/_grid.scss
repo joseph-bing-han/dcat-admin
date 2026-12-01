@@ -113,6 +113,27 @@
   }
 }
 
+// Same layout in light and dark mode; colours below are per mode
+body .simple-grid .table-collapse {
+  .custom-data-table.data-table tbody td {
+    height: 48px;
+  }
+
+  .custom-data-table.data-table thead th {
+    height: 20px;
+  }
+
+  .custom-data-table {
+    padding: 5px 0 0;
+    //border-top: 1px solid $table-border-color;
+    border-bottom: 1px solid $table-border-color;
+  }
+}
+
+body.dark-mode .simple-grid .table-collapse .custom-data-table {
+  border-bottom-color: $body-dark-bg;
+}
+
 body:not(.dark-mode) .simple-grid {
   .card {
     box-shadow: none;
@@ -124,20 +145,6 @@ body:not(.dark-mode) .simple-grid {
     //border: 1px solid #ededf1!important;
     .custom-data-table {
       background: transparent;
-    }
-
-    .custom-data-table.data-table tbody td {
-      height: 48px;
-    }
-
-    .custom-data-table.data-table thead th {
-      height: 20px;
-    }
-
-    .custom-data-table {
-      padding: 5px 0 0;
-      //border-top: 1px solid $table-border-color;
-      border-bottom: 1px solid $table-border-color;
     }
 
     table.data-table thead tr:last-child th {

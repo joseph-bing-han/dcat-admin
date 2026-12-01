@@ -1,11 +1,14 @@
 
 $body-dark-card-bg: $body-dark-color;
+// Links and primary-coloured text: $primary is too dark to read on the dark background
+$body-dark-link-color: #8fa0e0;
+$body-dark-link-hover-color: #b4c0ee;
 $body-dark-modal-bg: lighten($body-dark-color, 3%);
 
 @mixin dark-scrollbar($selector) {
   #{$selector}::-webkit-scrollbar {
-    width: 12px;
-    height: 12px;
+    width: 10px;
+    height: 10px;
   }
   #{$selector}::-webkit-scrollbar-track {
     background-color: $body-dark-bg;
@@ -33,10 +36,10 @@ body.dark-mode {
   }
 
   a {
-    color: lighten($primary, 1%);
+    color: $body-dark-link-color;
 
     &:hover {
-      color: darken($primary, 4%);
+      color: $body-dark-link-hover-color;
     }
   }
 
@@ -161,13 +164,6 @@ body.dark-mode {
     }
   }
 
-  .main-menu {
-    .navbar-header {
-      .logo-lg {
-        font-weight: 300;
-      }
-    }
-  }
 
 
   // ------ dropdown
@@ -333,7 +329,7 @@ body.dark-mode {
     }
 
     .nav-item .nav-link.active {
-      color: $primary;
+      color: $body-dark-link-color;
     }
 
     .nav-item .nav-link.active:after {
@@ -344,9 +340,6 @@ body.dark-mode {
   // ------ table
   @include dark-scrollbar('.table-responsive[data-pattern=priority-columns]');
 
-  .table-wrapper {
-    margin-top: 12px!important;
-  }
 
   .table.default-table td,
   .table.default-table th {
@@ -366,7 +359,6 @@ body.dark-mode {
 
   .table {
     background-color: $body-dark-table-bg;
-    padding: 0 1rem;
 
     th, td {
       border-color: $body-dark-border-color;
@@ -377,7 +369,8 @@ body.dark-mode {
       tr:not([class*="table-"]) {
         th,
         td {
-          border: 0;
+          // transparent, not removed: same border width as light mode
+          border-color: transparent;
           color: $body-dark-font-color;
           code {
             background-color: $body-dark-color;
@@ -388,7 +381,7 @@ body.dark-mode {
     thead {
       tr {
         th {
-          border: 0;
+          border-color: transparent;
           background-color: $body-dark-table-bg;
           color: $body-dark-font-color;
         }
@@ -483,7 +476,7 @@ body.dark-mode {
   }
 
   .dd-handle,
-  .card.dcat-box .card-header,
+  .card.dcat-box > .card-header,
   .box-header.with-border,
   .with-border,
   .box.box-solid.box-default {
@@ -498,7 +491,6 @@ body.dark-mode {
   .dd-handle {
     background: darken($body-dark-bg, 1.2%);
     color: $body-dark-font-color;
-    margin-bottom: 2px;
   }
   .dd-item > button:before {
     color: $body-dark-font-color
@@ -625,7 +617,6 @@ body.dark-mode {
 
   .web-uploader {
     .placeholder {
-      border-width: 2px;
       border-color: darken($body-dark-font-color, 7%)!important;
     }
     .filelist li {
@@ -867,8 +858,9 @@ body.dark-mode {
     background-image: none;
     background-color: $body-dark-color!important;
 
+    // transparent like light mode, so the logo bar is the same colour as the rest of the sidebar
     .navbar-header {
-      background: $body-darker-color;
+      background: transparent;
     }
 
     .nav-sidebar > .nav-item > .nav-treeview {
@@ -881,19 +873,101 @@ body.dark-mode {
     .nav-treeview > .nav-item > .nav-link.active:focus {
       background: $body-darker-color;
     }
-
-    .nav-treeview.nav .nav-item .nav-link.active {
-      padding: 10px 10px 10px 25px !important;
-    }
-  }
-
-  .main-menu .navbar-header .navbar-brand {
-    margin-top: .5rem;
   }
 }
 
-body.dark-mode:not(.sidebar-separate) {
-  .main-sidebar .sidebar {
-    margin-top: 1rem
+// ------ readability
+body.dark-mode {
+  .close,
+  .mailbox-attachment-close {
+    color: $body-dark-font-color;
+    text-shadow: none;
+
+    &:hover {
+      color: $white;
+    }
   }
+  .alert .close,
+  .alert .mailbox-attachment-close {
+    opacity: .6;
+
+    &:hover {
+      opacity: .9;
+    }
+  }
+
+  .alert-danger {
+    background-color: rgba($danger, .15);
+  }
+  .alert-warning {
+    background-color: rgba($warning, .15);
+  }
+
+  .btn-secondary {
+    border-color: #4a4b6c !important;
+    background-color: #3a3b58 !important;
+    color: #d0d1de !important;
+
+    &:hover,
+    &:focus {
+      background-color: #40415f !important;
+      color: $white !important;
+    }
+  }
+
+  .btn-primary.btn-outline,
+  .btn-primary.btn-outline.active,
+  .btn-primary.btn-outline:hover,
+  .ie-wrap .ie-display,
+  .nav-tabs .nav-item .nav-link.active {
+    color: $body-dark-link-color;
+  }
+  .text-primary {
+    color: $body-dark-link-color !important;
+  }
+
+  .select2-container--default .select2-selection__clear {
+    color: $body-dark-font-color;
+  }
+  .jstree-proton .jstree-disabled {
+    color: #8e8fa3;
+  }
+  .bootstrap-duallistbox-container .info {
+    color: $body-dark-font-color !important;
+  }
+  .web-uploader.disabled {
+    background-color: $body-dark-table-bg;
+  }
+
+  // Grids that are not collapsed (tableCollapse(false)): rows are cards on the page, like light mode
+  .table-wrapper:not(.table-collapse) > .custom-data-table {
+    background-color: transparent;
+
+    thead tr th {
+      background-color: transparent;
+    }
+    tbody tr {
+      background: $body-dark-table-bg !important;
+
+      &:not([class*="table-"]) td,
+      &:not([class*="table-"]) th {
+        background-color: $body-dark-table-bg;
+      }
+    }
+  }
+}
+
+// ------ theme switch
+// While the theme is switching no element runs its own transition (they used to fade at different
+// speeds); the whole page cross-fades instead (DarkMode.display uses a View Transition).
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: .25s;
 }

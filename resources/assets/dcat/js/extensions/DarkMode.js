@@ -12,6 +12,13 @@ export default class DarkMode {
         };
 
         Dcat.darkMode = this;
+
+        // Dcat is created right after <body>: apply a saved dark theme now, so pages never show light first
+        try {
+            if (localStorage.getItem('dcat-admin-theme-mode') === 'dark' && document.body) {
+                document.body.classList.add(this.options.class.dark);
+            }
+        } catch (e) {}
     }
 
     // 暗黑模式切换按钮
@@ -76,22 +83,46 @@ export default class DarkMode {
             $body = $('body'),
             $sidebar = $('.main-menu .main-sidebar'),
             options = this.options,
-            cls = options.class;
+            cls = options.class,
+            root = document.documentElement,
+            changes = $body.hasClass(cls.dark) !== !! show,
+            reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        if (show) {
-            $body.addClass(cls.dark);
-            $sidebar.removeClass(cls.sidebarLight).addClass(cls.sidebarDark);
+        function apply() {
+            if (show) {
+                $body.addClass(cls.dark);
+                $sidebar.removeClass(cls.sidebarLight).addClass(cls.sidebarDark);
 
-            $document.trigger('dark-mode.shown');
+                $document.trigger('dark-mode.shown');
+
+                return;
+            }
+
+            $body.removeClass(cls.dark);
+            if (! options.sidebar_dark) {
+                $sidebar.addClass(cls.sidebarLight).removeClass(cls.sidebarDark);
+            }
+
+            $document.trigger('dark-mode.hide');
+        }
+
+        // Switch with every element's own transition turned off (they used to fade at different speeds),
+        // then let them work again
+        function switchNow() {
+            root.classList.add('theme-switching');
+            apply();
+            window.getComputedStyle(document.body).backgroundColor; // apply the new colours now
+            root.classList.remove('theme-switching');
+        }
+
+        // A real toggle on a loaded page cross-fades the whole page at once (browsers without View
+        // Transitions switch instantly). The initial switch while the page is loading never animates.
+        if (changes && document.readyState !== 'loading' && document.startViewTransition && ! reduceMotion) {
+            document.startViewTransition(switchNow);
 
             return;
         }
 
-        $body.removeClass(cls.dark);
-        if (! options.sidebar_dark) {
-            $sidebar.addClass(cls.sidebarLight).removeClass(cls.sidebarDark);
-        }
-
-        $document.trigger('dark-mode.hide');
+        switchNow();
     }
 }
